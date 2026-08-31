@@ -1,0 +1,488 @@
+/* ==============================
+   BASIC SETTINGS
+   ============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 20% 20%, #ffdce8 0%, transparent 25%),
+        radial-gradient(circle at 80% 80%, #ffe9ef 0%, transparent 25%),
+        #fff8f5;
+
+    color: #5d3f48;
+    font-family: "DM Sans", sans-serif;
+
+    overflow: hidden;
+}
+
+
+/* ==============================
+   MAIN CONTAINER
+   ============================== */
+
+.container {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+    padding: 20px;
+}
+
+
+/* ==============================
+   MAIN LOVE CARD
+   ============================== */
+
+.love-card {
+    width: min(550px, 90vw);
+
+    background: rgba(255, 255, 255, 0.82);
+
+    border: 1px solid rgba(220, 150, 170, 0.25);
+
+    border-radius: 35px;
+
+    padding: 55px 35px;
+
+    text-align: center;
+
+    box-shadow:
+        0 20px 60px rgba(130, 75, 90, 0.12);
+
+    backdrop-filter: blur(10px);
+
+    animation: appear 1s ease;
+}
+
+
+/* ==============================
+   TEXT
+   ============================== */
+
+.little-text {
+    font-size: 13px;
+    letter-spacing: 1px;
+
+    color: #b47b8b;
+
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-family: "Playfair Display", serif;
+
+    font-size: clamp(38px, 7vw, 58px);
+
+    font-weight: 600;
+
+    color: #6d4350;
+
+    line-height: 1.1;
+
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #9f737f;
+
+    margin-bottom: 20px;
+}
+
+.tiny-warning {
+    font-size: 11px;
+    color: #c09aa4;
+
+    margin-top: 18px;
+}
+
+
+/* ==============================
+   CAT
+   ============================== */
+
+.cat {
+    font-size: 55px;
+
+    margin: 10px auto 20px;
+
+    animation: catFloat 3s ease-in-out infinite;
+}
+
+
+/* ==============================
+   BUTTONS
+   ============================== */
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+
+    flex-wrap: wrap;
+}
+
+.yes-button {
+    border: none;
+
+    padding: 14px 27px;
+
+    border-radius: 50px;
+
+    background: #f5b7c8;
+
+    color: white;
+
+    font-family: "DM Sans", sans-serif;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+}
+
+.yes-button:hover {
+    transform: translateY(-4px) scale(1.04);
+
+    background: #e99eb4;
+
+    box-shadow: 0 10px 25px rgba(220, 130, 155, 0.3);
+}
+
+.yes-button:active {
+    transform: scale(0.92);
+}
+
+
+/* ==============================
+   CAT MEME CARDS
+   ============================== */
+
+.cat-card {
+    position: absolute;
+
+    background: white;
+
+    padding: 10px 10px 12px;
+
+    border-radius: 18px;
+
+    box-shadow: 0 12px 30px rgba(100, 60, 70, 0.1);
+
+    text-align: center;
+
+    width: 125px;
+
+    animation: cardFloat 4s ease-in-out infinite;
+}
+
+.cat-card p {
+    font-size: 11px;
+    margin-top: 7px;
+    color: #87606a;
+}
+
+.cat-image {
+    background: #fff0f4;
+
+    border-radius: 12px;
+
+    height: 90px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 48px;
+}
+
+.cat-left {
+    left: 7%;
+    top: 22%;
+
+    transform: rotate(-7deg);
+}
+
+.cat-right {
+    right: 7%;
+    top: 18%;
+
+    transform: rotate(7deg);
+
+    animation-delay: 1s;
+}
+
+.cat-bottom {
+    right: 12%;
+    bottom: 10%;
+
+    transform: rotate(-5deg);
+
+    animation-delay: 2s;
+}
+
+
+/* ==============================
+   FLOATING DECORATIONS
+   ============================== */
+
+.decor {
+    position: fixed;
+
+    color: #efadc0;
+
+    pointer-events: none;
+
+    z-index: 0;
+}
+
+.heart1 {
+    left: 20%;
+    top: 10%;
+
+    font-size: 25px;
+
+    animation: float 5s infinite ease-in-out;
+}
+
+.heart2 {
+    right: 20%;
+    top: 65%;
+
+    font-size: 20px;
+
+    animation: float 6s infinite ease-in-out;
+}
+
+.heart3 {
+    left: 10%;
+    bottom: 12%;
+
+    font-size: 18px;
+
+    animation: float 4s infinite ease-in-out;
+}
+
+.sparkle1 {
+    left: 35%;
+    top: 12%;
+
+    animation: sparkle 2s infinite;
+}
+
+.sparkle2 {
+    right: 30%;
+    bottom: 18%;
+
+    animation: sparkle 3s infinite;
+}
+
+.sparkle3 {
+    left: 25%;
+    bottom: 25%;
+
+    animation: sparkle 2.5s infinite;
+}
+
+
+/* ==============================
+   SUCCESS POPUP
+   ============================== */
+
+.success-message {
+    position: fixed;
+
+    inset: 0;
+
+    display: none;
+
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(255, 232, 239, 0.75);
+
+    backdrop-filter: blur(8px);
+
+    z-index: 100;
+}
+
+.success-box {
+    width: min(400px, 85vw);
+
+    background: white;
+
+    padding: 45px 30px;
+
+    border-radius: 30px;
+
+    text-align: center;
+
+    box-shadow: 0 25px 70px rgba(120, 70, 85, 0.2);
+
+    animation: popup 0.5s ease;
+}
+
+.success-box span {
+    font-size: 40px;
+    color: #e99eb4;
+}
+
+.success-box h2 {
+    font-family: "Playfair Display", serif;
+
+    font-size: 30px;
+
+    color: #6d4350;
+
+    margin: 10px 0;
+}
+
+.success-box p {
+    color: #9f737f;
+
+    margin-bottom: 25px;
+}
+
+.success-box button {
+    border: none;
+
+    padding: 12px 25px;
+
+    border-radius: 30px;
+
+    background: #f5b7c8;
+
+    color: white;
+
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+
+/* ==============================
+   ANIMATIONS
+   ============================== */
+
+@keyframes appear {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+@keyframes popup {
+
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+@keyframes catFloat {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+
+}
+
+@keyframes cardFloat {
+
+    0%, 100% {
+        transform: translateY(0) rotate(-4deg);
+    }
+
+    50% {
+        transform: translateY(-10px) rotate(-2deg);
+    }
+
+}
+
+@keyframes float {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+
+}
+
+@keyframes sparkle {
+
+    0%, 100% {
+        opacity: 0.3;
+        transform: scale(0.8);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.3);
+    }
+
+}
+
+
+/* ==============================
+   MOBILE
+   ============================== */
+
+@media (max-width: 700px) {
+
+    .love-card {
+        padding: 45px 22px;
+    }
+
+    .cat-card {
+        transform: scale(0.75);
+    }
+
+    .cat-left {
+        left: -10px;
+        top: 10%;
+    }
+
+    .cat-right {
+        right: -10px;
+        top: 10%;
+    }
+
+    .cat-bottom {
+        display: none;
+    }
+
+}
